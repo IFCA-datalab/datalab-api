@@ -22,6 +22,7 @@ from ..security import (
     ensure_can_manage,
 )
 from ..services import environments as envs
+from ..services.discovered_apps import discovered_apps
 
 router = APIRouter(prefix="/deployments", tags=["deployments"])
 
@@ -73,19 +74,26 @@ def _type_info(entry: CatalogEntry) -> DeploymentTypeInfo:
 
 @router.get("/types")
 def list_deployment_types(
-    user: OptionalUserDep, settings: SettingsDep
+    user: OptionalUserDep, settings: SettingsDep, kube: KubeDep
 ) -> list[DeploymentTypeInfo]:
     """Services offered by the DataLab.
 
-    Signed in: only those of the user's groups (all for administrators).
-    Anonymous: the whole catalog, for the public help page.
+    Signed in: the catalog entries of the user's groups plus the apps already
+    deployed for those groups (discovered in the cluster); all for administrators.
+    Anonymous: only the static catalog, for the public help page.
     """
     catalog = settings.service_catalog
-    entries = (
-        catalog.visible(user.groups, user.is_admin) if user else list(catalog.entries)
-    )
-    return [_type_info(entry) for entry in entries]
+    if not user:
+        return [_type_info(entry) for entry in catalog.entries]
 
+    groups = catalog.groups_of(user.groups)
+    entries = list(catalog.visible(user.groups, user.is_admin))
+    entries += [
+        entry
+        for entry in discovered_apps(kube)
+        if user.is_admin or entry.groups & groups
+    ]
+    return [_type_info(entry) for entry in entries]
 
 @router.get("/running")
 def list_running_types(

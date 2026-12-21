@@ -10,6 +10,7 @@ from kubernetes.client.rest import ApiException
 from datalab_api.config import Settings
 from datalab_api.main import create_app
 from datalab_api.security import create_access_token
+from datalab_api.services import discovered_apps
 
 JWT_SECRET = "test-secret-with-at-least-32-characters!"
 BASE_DOMAIN = "datalab.test"

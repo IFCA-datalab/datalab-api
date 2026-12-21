@@ -1,0 +1,20 @@
+# Which DataLab services each group of users sees and can create.
+#
+# Groups are Keycloak groups of the "datalab" realm (claim "groups" of the
+# datalab-api client). Every signed-in user also belongs to `default_group`;
+# administrators (ADMIN_USERS) see everything. Override this file with the
+# CATALOG_FILE setting.
+
+default_group: general
+
+services:
+  - id: kafka
+    groups: [ciberseguridad]
+
+  - id: rstudio
+    kind: link
+    label: RStudio
+    description: RStudio Server for R analyses in the browser.
+    icon: "📐"
+    url: ""
+    groups: [general]

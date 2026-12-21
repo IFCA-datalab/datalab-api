@@ -7,8 +7,8 @@ set -euo pipefail
 
 ENV_FILE=${1:-.env}
 NAMESPACE=datalab-api
-API_URL=https://api.datalab.ifca.es
-PORTAL_URL=https://portal.datalab.ifca.es
+API_URL=https://api.sciencelab.ifca.es
+PORTAL_URL=https://portal.sciencelab.ifca.es
 
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT

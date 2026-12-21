@@ -91,6 +91,8 @@ spec:
             # Trust X-Forwarded-* from ingress-nginx.
             - name: FORWARDED_ALLOW_IPS
               value: "*"
+            - name: CATALOG_FILE
+              value: /etc/datalab/catalog.yaml
           readinessProbe:
             httpGet: { path: /readyz, port: 8000 }
             periodSeconds: 10
@@ -107,9 +109,15 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: catalog
+              mountPath: /etc/datalab
+              readOnly: true
       volumes:
         - name: tmp
           emptyDir: {}
+        - name: catalog
+          configMap: 
+            name: datalab-api-catalog
 ---
 apiVersion: v1
 kind: Service
@@ -123,24 +131,15 @@ spec:
     - port: 8000
       targetPort: 8000
 ---
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
   name: datalab-api
   namespace: datalab-api
 spec:
-  ingressClassName: nginx
-  tls:
-    - hosts: [api.datalab.ifca.es]
-      secretName: cert-secret
+  parentRefs:
+    - { name: sciencelab, namespace: gateway, sectionName: https }
+  hostnames: [api.sciencelab.ifca.es]
   rules:
-    - host: api.datalab.ifca.es
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: datalab-api
-                port:
-                  number: 8000
+    - backendRefs:
+        - { name: datalab-api, port: 8000 }

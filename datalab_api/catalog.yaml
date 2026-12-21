@@ -12,25 +12,36 @@ services:
   - id: dummy
     groups: [general]
   - id: datasciencehub
+    label: JupyterHub Master Data Science
+    description: Jupyterlab del master de datascience
+    url: ""
     groups: [general]
   - id: spark
     groups: [general]
   - id: ids
+    kind: link
+    label: JupyterHub Cybersecurity
+    description: JupyterLab del grupo de ciberseguridad.
+    icon: "🛡️"
+    url: https://ids.sciencelab.ifca.es/hub/oauth_login?next=%2Fhub%2F    
     groups: [ciberseguridad]
   - id: kafka
     groups: [ciberseguridad]
-  - id: ipcc
-    groups: [clima]
-
-  # Links to services that live elsewhere: the portal shows a card that opens
-  # `url` (an empty url shows "Coming soon").
-  - id: openondemand
+  - id: meteo
     kind: link
-    label: Open OnDemand
-    description: Web access to the IFCA HPC cluster, its files and batch jobs.
-    icon: "🖥️"
-    url: ""
-    groups: [general]
+    label: JupyterHub Meteo
+    description: JupyterLab del grupo de meteorología.
+    icon: "🌦️"
+    url: https://meteo.sciencelab.ifca.es/hub/oauth_login?next=%2Fhub%2F
+    groups: [meteo]
+  - id: cms
+    kind: link
+    label: JupyterHub CMS
+    description: JupyterLab con el software de CMS (CVMFS) y envío de trabajos a Slurm.
+    icon: "⚛️"
+    url: https://cms.sciencelab.ifca.es/hub/oauth_login?next=%2Fhub%2F
+    groups: [cms]
+
   - id: rstudio
     kind: link
     label: RStudio
