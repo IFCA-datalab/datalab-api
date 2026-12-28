@@ -15,8 +15,8 @@ from ..k8s import KubeClient
 
 log = logging.getLogger(__name__)
 
-GROUP_LABEL = "sciencelab.ifca.es/group"
-APP_INFO_SELECTOR = "sciencelab.ifca.es/app-info=true"
+GROUP_LABEL = "datalab.ifca.es/group"
+APP_INFO_SELECTOR = "datalab.ifca.es/app-info=true"
 CACHE_SECONDS = 30.0
 
 _cache: tuple[float, list[CatalogEntry]] | None = None
